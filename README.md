@@ -51,3 +51,14 @@ Aplikacija pasitiki Sites infrastruktūros patvirtintomis antraštėmis `oai-aut
 - `scripts/` – build ir patikra.
 - `test/` – geometrijos ir API integraciniai testai.
 
+
+## Tiesioginis Google organizatoriaus prisijungimas
+
+Aplikacija palaiko Google Identity Services be ChatGPT paskyros; ankstesnis ChatGPT prisijungimas lieka kaip atsarginis būdas. Norint įjungti Google prisijungimą:
+
+1. Atidarykite https://console.cloud.google.com/auth/clients ir pasirinkite arba sukurkite Google Cloud projektą. Nustatykite Google Auth Platform **Branding**, **Audience** (External, jeigu naudojate asmeninę Gmail paskyrą) ir prireikus įtraukite organizatorių į testavimo naudotojus.
+2. Sukurkite OAuth klientą, tipas **Web application**, laukelyje **Authorized JavaScript origins** įrašykite tikslų aplikacijos origin, pvz. `https://zygio-takas.grassyhobby8.chatgpt.site`. Šis iššokančio lango Google ID token metodas nereikalauja callback URL ar Client Secret. Google Cloud suteikia OAuth Client ID, kuris baigiasi `.apps.googleusercontent.com`.
+3. Cloudflare/Sites serverio aplinkoje nustatykite `GOOGLE_CLIENT_ID` (Google OAuth Client ID), `GOOGLE_ADMIN_EMAIL` (tikslus autorizuotos Google paskyros el. paštas) ir `GOOGLE_SESSION_SECRET` (atsitiktinė ilga unikali serverio paslaptis, ne trumpesnė nei 43 simboliai). Neviešinkite paslapties ir neįtraukite jos į GitHub.
+4. Pakartotinai įdiekite programą ir išbandykite prisijungimą toje svetainėje. Nepatvirtintas arba neautorizuotas el. paštas neįleidžiamas. Serveris tikrina Google ID žetono parašą, išdavėją, auditoriją, laiką, nonce ir el. pašto patvirtinimą; saugi sesija saugoma HttpOnly slapuke ir trunka iki 8 valandų.
+
+Google OAuth klientas reikalingas net jei aplikacija jau talpinama Cloudflare. Žr. https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid ir https://developers.google.com/identity/gsi/web/guides/verify-google-id-token .
