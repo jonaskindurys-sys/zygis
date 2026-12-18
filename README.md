@@ -62,3 +62,10 @@ Aplikacija palaiko Google Identity Services be ChatGPT paskyros; ankstesnis Chat
 4. Pakartotinai įdiekite programą ir išbandykite prisijungimą toje svetainėje. Nepatvirtintas arba neautorizuotas el. paštas neįleidžiamas. Serveris tikrina Google ID žetono parašą, išdavėją, auditoriją, laiką, nonce ir el. pašto patvirtinimą; saugi sesija saugoma HttpOnly slapuke ir trunka iki 8 valandų.
 
 Google OAuth klientas reikalingas net jei aplikacija jau talpinama Cloudflare. Žr. https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid ir https://developers.google.com/identity/gsi/web/guides/verify-google-id-token .
+
+## „Urban Night“ dizaino fotografijos
+
+Nuotraukos yra realūs Vilniaus vaizdai, laikomi vietoje `web/photos/` ir iš Worker pateikiami kaip JPEG. Jos naudojamos kaip miesto atmosferos iliustracijos, o ne konkretaus GPX etapo nuotraukos.
+
+* `vilnius-dusk.jpg` – **Photo by DAVID ILIFF**. [Wikimedia Commons originalas](https://commons.wikimedia.org/wiki/File:Vilnius_Old_Town_Skyline_at_dusk,_Lithuania_-_Diliff.jpg). License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 1280 px galerijos versija, fotografinis turinys neredaguotas; puslapyje kadruojama CSS.
+* `vilnius-night.jpg` – **Aleksas Stan / Unsplash**. [Lighted tower during night time](https://unsplash.com/photos/lighted-tower-during-night-time-izqEY5fRRUA), [Unsplash licencija](https://unsplash.com/license), sumažinta JPEG versija, puslapyje kadruojama CSS.
